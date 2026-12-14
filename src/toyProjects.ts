@@ -1,4 +1,4 @@
-import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
+import type { ComponentType, LazyExoticComponent } from 'react'
 
 export interface ToyProject {
   /** URL-safe id; an integrated project is served at `#/toy-projects/<slug>` */
@@ -14,26 +14,17 @@ export interface ToyProject {
   component?: LazyExoticComponent<ComponentType>
 }
 
-// Add toy projects here as they are integrated into the homepage.
-// Each integrated project lives in src/toys/<slug>/ with its CSS scoped under its own root class.
-export const toyProjects: ToyProject[] = [
-  {
-    slug: 'torus-chess',
-    title: 'Torus Chess',
-    description:
-      'Chess on a 14 × 8 board that wraps around in both directions. Play against a computer opponent at four difficulty levels, or with a friend on one screen.',
-    repo: 'https://github.com/ytzka14/torus-chess',
-    tags: ['Torus', 'Chess', 'Game AI', 'AI Generated Code'],
-    component: lazy(() => import('./toys/torus-chess/TorusChess')),
-  },
-  {
-    slug: 'torus-minesweeper',
-    title: 'Torus Minesweeper',
-    description:
-      'Minesweeper on a grid that wraps around in both directions, so there are no edges or corners and every cell has exactly eight neighbours. Includes a spinning 3D view of the minefield.',
-    tags: ['Torus', 'Minesweeper', 'AI Generated Code'],
-    component: lazy(() => import('./toys/torus-minesweeper/TorusMinesweeper')),
-  },
-]
+/**
+ * Shows the Toy Projects tab and its pages. Hidden for now to keep the torus
+ * projects anonymous during paper review: the tab is gone, #/toy-projects URLs
+ * fall back to the CV, and no toy code is included in the build.
+ *
+ * To bring the tab back:
+ *   1. set this to true, and
+ *   2. replace `[]` below with `allToyProjects` imported from './toyProjectList'.
+ */
+export const SHOW_TOY_PROJECTS = false
+
+export const toyProjects: ToyProject[] = []
 
 export const findToyProject = (slug: string) => toyProjects.find((p) => p.slug === slug)

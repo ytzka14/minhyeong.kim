@@ -2,14 +2,16 @@ import { Suspense, useEffect, useState } from 'react'
 import './App.css'
 import CV from './pages/CV'
 import ToyProjects from './pages/ToyProjects'
-import { findToyProject, type ToyProject } from './toyProjects'
+import { findToyProject, SHOW_TOY_PROJECTS, type ToyProject } from './toyProjects'
 
-const TABS = [
+type TabId = 'cv' | 'toy-projects'
+
+const TABS: { id: TabId; label: string; hash: string }[] = [
   { id: 'cv', label: 'CV', hash: '#/' },
-  { id: 'toy-projects', label: 'Toy Projects', hash: '#/toy-projects' },
-] as const
-
-type TabId = (typeof TABS)[number]['id']
+  ...(SHOW_TOY_PROJECTS
+    ? [{ id: 'toy-projects' as const, label: 'Toy Projects', hash: '#/toy-projects' }]
+    : []),
+]
 
 type Route =
   | { tab: 'cv' }
@@ -17,7 +19,7 @@ type Route =
 
 function parseRoute(hash: string): Route {
   const m = hash.match(/^#\/toy-projects(?:\/([^/?#]+))?/)
-  if (!m) return { tab: 'cv' }
+  if (!m || !SHOW_TOY_PROJECTS) return { tab: 'cv' }
   const project = m[1] ? findToyProject(decodeURIComponent(m[1])) : undefined
   return { tab: 'toy-projects', project: project?.component ? project : undefined }
 }
